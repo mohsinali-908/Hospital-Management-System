@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Patient - Hospital Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="page-header">
+            <div>
+                <h1>🧑‍⚕️ Add New Patient</h1>
+                <p>Enter patient information below</p>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="back-btn">
+                🏠 Dashboard
+            </a>
+        </div>
+
+
+        <div class="patient-form-card">
+
+            <div class="form-title">
+                <h2>📋 Patient Information</h2>
+                <p>Please fill in all patient details</p>
+            </div>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        {{ form.name.label }}
+
+                        {{ form.name(
+                            placeholder="Enter patient name"
+                        ) }}
+
+                        {% for error in form.name.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="form-group">
+                        {{ form.age.label }}
+
+                        {{ form.age(
+                            placeholder="Enter age",
+                            min="1",
+                            max="120"
+                        ) }}
+
+                        {% for error in form.age.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="form-group">
+                        {{ form.gender.label }}
+
+                        {{ form.gender() }}
+
+                        {% for error in form.gender.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="form-group">
+                        {{ form.phone.label }}
+
+                        {{ form.phone(
+                            type="tel",
+                            inputmode="numeric",
+                            maxlength="15",
+                            placeholder="Enter phone number",
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                        ) }}
+
+                        {% for error in form.phone.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        {{ form.disease.label }}
+
+                        {{ form.disease(
+                            placeholder="Enter disease / health problem"
+                        ) }}
+
+                        {% for error in form.disease.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    {{ form.submit(
+                        value="➕ Add Patient",
+                        class="primary-btn"
+                    ) }}
+
+                    <a href="{{ url_for('patients') }}"
+                       class="secondary-btn">
+                        👥 View Patients
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="bottom-navigation">
+
+            <a href="{{ url_for('home') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('patients') }}">
+                👥 Patients
+            </a>
+
+            <a href="{{ url_for('doctors') }}">
+                👨‍⚕️ Doctors
+            </a>
+
+            <a href="{{ url_for('appointments') }}">
+                📅 Appointments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

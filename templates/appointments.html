@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointments - Hospital Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+
+        <div>
+            <h1>📅 Appointment Management</h1>
+            <p>Book and manage hospital appointments</p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-btn">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <p class="flash-message">
+                {{ message }}
+            </p>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    <!-- Appointment Form -->
+    <div class="appointment-form-card">
+
+        <div class="form-title">
+            <h2>🗓️ Book / Edit Appointment</h2>
+            <p>Enter appointment details below</p>
+        </div>
+
+
+        <form method="POST">
+
+            {{ form.hidden_tag() }}
+
+            <div class="appointment-form-grid">
+
+                <!-- Patient -->
+                <div class="form-group">
+
+                    {{ form.patient_id.label }}
+
+                    {{ form.patient_id() }}
+
+                    {% for error in form.patient_id.errors %}
+
+                        <span class="error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Doctor -->
+                <div class="form-group">
+
+                    {{ form.doctor_id.label }}
+
+                    {{ form.doctor_id() }}
+
+                    {% for error in form.doctor_id.errors %}
+
+                        <span class="error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Date -->
+                <div class="form-group">
+
+                    {{ form.date.label }}
+
+                    {{ form.date(
+                        placeholder="DD/MM/YYYY"
+                    ) }}
+
+                    {% for error in form.date.errors %}
+
+                        <span class="error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Time -->
+                <div class="form-group">
+
+                    {{ form.time.label }}
+
+                    {{ form.time(
+                        placeholder="HH:MM"
+                    ) }}
+
+                    {% for error in form.time.errors %}
+
+                        <span class="error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Reason -->
+                <div class="form-group full-width">
+
+                    {{ form.reason.label }}
+
+                    {{ form.reason(
+                        placeholder="Enter appointment reason"
+                    ) }}
+
+                    {% for error in form.reason.errors %}
+
+                        <span class="error">
+                            {{ error }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="appointment-form-actions">
+
+                {{ form.submit(
+                    value="📅 Book Appointment",
+                    class="primary-btn"
+                ) }}
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Appointment List -->
+    <div class="table-card">
+
+        <div class="table-header">
+
+            <div>
+                <h2>📋 Appointment List</h2>
+                <p>Scheduled hospital appointments</p>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>👤 Patient</th>
+                        <th>👨‍⚕️ Doctor</th>
+                        <th>📅 Date</th>
+                        <th>⏰ Time</th>
+                        <th>📝 Reason</th>
+                        <th>⚙️ Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for appointment in appointments %}
+
+                    <tr>
+
+                        <td>
+                            <span class="id-badge">
+                                {{ appointment.id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ appointment.patient.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ appointment.doctor.name }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="date-badge">
+                                {{ appointment.date }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="time-badge">
+                                {{ appointment.time }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ appointment.reason }}
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <a
+                                href="{{ url_for('edit_appointment', id=appointment.id) }}"
+                                class="edit-btn"
+                            >
+                                ✏️ Edit
+                            </a>
+
+                            <a
+                                href="{{ url_for('delete_appointment', id=appointment.id) }}"
+                                class="delete-btn"
+                                onclick="return confirmDelete('appointment')"
+                            >
+                                🗑️ Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="no-data">
+                            📭 No appointments found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+    <div class="bottom-navigation">
+
+        <a href="{{ url_for('home') }}">
+            🏠 Dashboard
+        </a>
+
+        <a href="{{ url_for('patients') }}">
+            👥 Patients
+        </a>
+
+        <a href="{{ url_for('doctors') }}">
+            👨‍⚕️ Doctors
+        </a>
+
+        <a href="{{ url_for('add_patient') }}">
+            ➕ Add Patient
+        </a>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

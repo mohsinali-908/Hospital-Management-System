@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Hospital Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <h1>Hospital Management System</h1>
+
+    <p>
+        Welcome to Hospital Management System
+    </p>
+
+
+    <!-- ==============================
+         USER INFORMATION
+         ============================== -->
+
+    <div class="user-bar">
+
+        <span>
+            Welcome, <strong>{{ session["username"] }}</strong>
+        </span>
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="logout-btn"
+        >
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- ==============================
+         DASHBOARD
+         ============================== -->
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <h2>Patients</h2>
+
+            <p>{{ patient_count }}</p>
+
+            <a href="{{ url_for('patients') }}">
+                View Patients
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Doctors</h2>
+
+            <p>{{ doctor_count }}</p>
+
+            <a href="{{ url_for('doctors') }}">
+                View Doctors
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Appointments</h2>
+
+            <p>{{ appointment_count }}</p>
+
+            <a href="{{ url_for('appointments') }}">
+                View Appointments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         MENU
+         ============================== -->
+
+    <div class="menu">
+
+        <a href="{{ url_for('add_patient') }}">
+            Add Patient
+        </a>
+
+        <a href="{{ url_for('patients') }}">
+            View Patients
+        </a>
+
+        <a href="{{ url_for('doctors') }}">
+            Doctors
+        </a>
+
+        <a href="{{ url_for('appointments') }}">
+            Appointments
+        </a>
+
+    </div>
+
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
